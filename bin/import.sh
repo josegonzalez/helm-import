@@ -22,7 +22,6 @@ Examples:
   helm import service my-svc my-release -n production --helm-namespace production
   helm import service my-svc my-release --namespace production --helm-namespace production --force
 EOF
-    exit 1
 }
 
 # Get current namespace from kubectl context
@@ -50,6 +49,7 @@ while [[ $# -gt 0 ]]; do
         if [[ -z "${2:-}" ]]; then
             echo "Error: $1 requires a value"
             usage
+            exit 1
         fi
         NAMESPACE="$2"
         shift 2
@@ -58,6 +58,7 @@ while [[ $# -gt 0 ]]; do
         if [[ -z "${2:-}" ]]; then
             echo "Error: --helm-namespace requires a value"
             usage
+            exit 1
         fi
         HELM_NAMESPACE="$2"
         shift 2
@@ -68,6 +69,7 @@ while [[ $# -gt 0 ]]; do
         ;;
     --help | -h)
         usage
+        exit 0
         ;;
     *)
         if [[ -z "$RESOURCE_TYPE" ]]; then
@@ -79,6 +81,7 @@ while [[ $# -gt 0 ]]; do
         else
             echo "Error: Unexpected argument: $1"
             usage
+            exit 1
         fi
         shift
         ;;
@@ -89,6 +92,7 @@ done
 if [[ -z "$RESOURCE_TYPE" || -z "$RESOURCE_NAME" || -z "$HELM_RELEASE" ]]; then
     echo "Error: Missing required arguments"
     usage
+    exit 1
 fi
 
 # Set default namespaces if not provided
