@@ -1,0 +1,12 @@
+---
+name: "import"
+version: "0.1.0"
+usage: "Adopt resources into a Helm release"
+description: "Adds Helm labels and annotations to adopt existing Kubernetes resources into a Helm release."
+platformCommand:
+  - os: darwin
+    command: "$HELM_PLUGIN_DIR/bin/import.sh"
+  - os: linux
+    command: "$HELM_PLUGIN_DIR/bin/import.sh"
+  - os: windows
+    command: "$HELM_PLUGIN_DIR/bin/import.ps1"
